@@ -4,7 +4,12 @@ Place one card per Home Assistant entity on the Core. Each card has its own enti
 
 ## Setup
 
-Install [UltraBar for Home Assistant](https://github.com/qlerup/UltrabarX4HomeAssistent) 0.3.0 or later and select the entities to expose. In Studio 0.52.60 or later, install this widget from the Store and drag it onto the bar. In Widget settings enter your Home Assistant URL and access token. Choose **Connect**, then choose an entity type and entity. Use **Refresh entities** after changing the integration selection. Save and deploy.
+1. **Install the integration in Home Assistant.** In HACS, add `https://github.com/qlerup/UltrabarX4HomeAssistent` as a custom repository of type **Integration**. Download **UltraBar** (0.3.0 or later) and restart Home Assistant. For manual installation, see the [integration guide](https://github.com/qlerup/UltrabarX4HomeAssistent#readme).
+2. **Choose what to share.** Go to **Settings ? Devices & services ? Add integration ? UltraBar**. Select whole entity types, individual entities, or both. For example, select `light` to include all current and future lights, or select just `light.desk` to share one lamp. You can exclude individual entities from a selected type. All entity types can share their state. The available controls depend on the entity.
+3. **Connect Studio.** Install **Home Assistent Sync** from the Studio Store and drag it onto the Core layout. In its settings, enter the Home Assistant URL reachable from your Windows PC and a long-lived access token. Create the token under **Security ? Long-lived access tokens** in your Home Assistant user profile. Choose **Connect**.
+4. **Put an entity on Core.** Choose the entity type and the specific entity in the widget settings. Check the card in the preview, save your draft and select **Deploy to Core**. Add another card for each additional entity you want to display.
+
+To share more entities later, open **Configure** on the UltraBar integration in Home Assistant and save your selection. In Studio, choose **Refresh entities**. The newly shared entities are now available to pick for your cards.
 
 Keep Studio connected for live updates and commands. Each Studio installation connects to one Home Assistant server. The token is protected with Windows DPAPI on the PC. Use HTTPS when connecting over an untrusted network. Core receives the selected entity state. The package requires no Android permissions.
 
