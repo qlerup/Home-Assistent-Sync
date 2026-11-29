@@ -4,7 +4,7 @@
   "widgets": [
     {
       "id": "entity",
-      "name": "Home Assistant",
+      "name": "Home Assistent Sync",
       "kind": "homeassistant",
       "background": "#182730",
       "textColor": "#f1f6f8",

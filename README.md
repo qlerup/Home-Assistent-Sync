@@ -1,4 +1,4 @@
-# Home Assistant for UltraBar
+# Home Assistent Sync
 
 Place one card per Home Assistant entity on the Core. Each card has its own entity type and entity selector in Studio.
 
