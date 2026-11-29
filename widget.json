@@ -1,0 +1,18 @@
+{
+  "widgetApi": 1,
+  "runtime": "studio-native-v1",
+  "widgets": [
+    {
+      "id": "entity",
+      "name": "Home Assistant",
+      "kind": "homeassistant",
+      "background": "#182730",
+      "textColor": "#f1f6f8",
+      "accent": "#7ad8cf",
+      "sizes": [
+        "large",
+        "small"
+      ]
+    }
+  ]
+}
