@@ -29,6 +29,7 @@
         "text": "{values.title}",
         "size": 18,
         "bold": true,
+        "align": "center",
         "unless": "settings.hideDisplayName"
        },
        {
@@ -196,6 +197,7 @@
              542
             ],
             "action": "power",
+            "feedback": "pulse",
             "when": "values.controls.toggle",
             "unless": "values.offline"
            },
@@ -371,6 +373,7 @@
              230
             ],
             "action": "power",
+            "feedback": "pulse",
             "when": "values.controls.toggle",
             "unless": "values.offline"
            },
@@ -924,6 +927,7 @@
         "text": "{values.title}",
         "size": 13,
         "bold": true,
+        "align": "center",
         "unless": "settings.hideDisplayName"
        },
        {
@@ -1091,6 +1095,7 @@
              542
             ],
             "action": "power",
+            "feedback": "pulse",
             "when": "values.controls.toggle",
             "unless": "values.offline"
            },
@@ -1266,6 +1271,7 @@
              230
             ],
             "action": "power",
+            "feedback": "pulse",
             "when": "values.controls.toggle",
             "unless": "values.offline"
            },

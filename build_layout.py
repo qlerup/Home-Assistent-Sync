@@ -40,7 +40,7 @@ def bulb(box):
 
 def layout(small):
     font=14 if small else 23
-    title=text([60,35,880,115],"{values.title}",13 if small else 18,bold=True,unless="settings.hideDisplayName")
+    title=text([60,35,880,115],"{values.title}",13 if small else 18,bold=True,align="center",unless="settings.hideDisplayName")
     status=text([60,808,600,162],"{values.state}",font,bold=True)
     switch=[rect([718,835,220,109],TRACK,20),
             rect([718,835,220,109],MINT,20,when="values.on"),
@@ -49,7 +49,7 @@ def layout(small):
     lamp_box = [250, 255, 500, 542]
     adjustable_box = [395, 152, 210, 230]
     def interactive_bulb(box):
-        return [bulb(box), hit("power", box, when="values.controls.toggle", unless="values.offline")]
+        return [bulb(box), hit("power", box, feedback="pulse", when="values.controls.toggle", unless="values.offline")]
     basic=group(FULL,[*interactive_bulb(lamp_box),
                       text([60,820,880,130],"Unavailable",font,align="center",when="values.offline")],
                 unless="values.adjustable")
