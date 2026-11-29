@@ -1,0 +1,76 @@
+"""Build widget.json. All card artwork, hit areas and layout choices live here."""
+import json
+from pathlib import Path
+
+def node(op, box, **options):
+    return dict(op=op, box=box, **options)
+
+def rect(box, color, radius=0, **options):
+    return node("rect", box, color=color, radius=radius, **options)
+
+def text(box, value, size, **options):
+    return node("text", box, text=value, size=size, **options)
+
+def group(box, children, **options):
+    return node("group", box, children=children, **options)
+
+def hit(action, box, **options):
+    return node("control", box, action=action, **options)
+
+FULL = [0,0,1000,1000]
+TRACK = "#344652"
+PAPER = "$textColor"
+MINT = "$accent"
+GOLD = "#ffd992"
+
+def bulb(box):
+    # The globe, filament, neck and screw base scale together at both sizes.
+    return group(box,[
+        rect([0,0,1000,1000], "#30404a", 64),
+        rect([0,0,1000,1000], "#564a35", 64, when="values.on"),
+        rect([258,146,484,494], "#b7c7cf", 38),
+        rect([258,146,484,494], GOLD, 38, when="values.on"),
+        group(FULL,[rect([258,146,484,494], "@values.rgb", 38,when="values.rgb")],when="values.on"),
+        rect([285,171,430,438], "#30404a", 34, unless="values.on"),
+        rect([398,578,204,115], "#b7c7cf", 4),
+        rect([398,578,204,115], GOLD, 4, when="values.on"),
+        rect([405,729,190,44], PAPER, 3),
+        rect([438,801,124,42], PAPER, 3),
+    ])
+
+def layout(small):
+    font=14 if small else 23
+    title=text([60,35,880,115],"{values.title}",13 if small else 18,bold=True,unless="settings.hideDisplayName")
+    status=text([60,808,600,162],"{values.state}",font,bold=True)
+    switch=[rect([718,835,220,109],TRACK,20),
+            rect([718,835,220,109],MINT,20,when="values.on"),
+            rect([735,849,77,81],PAPER,12,unless="values.on"),
+            rect([842,849,77,81],"#172a32",12,when="values.on")]
+    basic=group(FULL,[bulb([301,200,398,447]),status,*switch,hit("power",FULL,when="values.controls.toggle")],unless="values.adjustable")
+    advanced=[bulb([58,165,200,218]),text([306,202,332,128],"{values.state}",font,bold=True),
+              group([40,160,920,210],switch),hit("power",[0,145,1000,240],when="values.controls.toggle")]
+    rails=[
+        group([55,398,890,175],[text([0,0,1000,470],"Brightness   {values.brightness}%",font),
+            node("bar",[0,590,1000,320],source="values.brightness",color=MINT,track=TRACK,radius=8),hit("brightness",FULL)],when="values.controls.set_brightness"),
+        group([55,600,890,160],[text([0,0,1000,500],"Colour",font),
+            *[rect([i*100,580,100,350],col) for i,col in enumerate(["#ff5555","#ffad52","#e3d955","#98e563","#57e1bc","#52cbea","#6288ef","#9968ef","#cf6bea","#f06ba2"])],
+            hit("hue",FULL)],when="values.controls.set_color"),
+        group([55,800,890,158],[rect(FULL,TRACK,7),text([30,0,940,1000],"Warm   {values.kelvin} K   Cool",font,align="center"),hit("temperature",FULL)],when="values.controls.set_temperature")]
+    light=group(FULL,[basic,group(FULL,advanced+rails,when="values.adjustable")],when="values.domain",equals="light")
+    cover=group(FULL,[node("bar",[65,180,870,590],source="values.closedPercent",vertical=True,track="#263944",color=MINT,radius=8),
+                      *[rect([70,245+i*80,860,8],TRACK) for i in range(6)],
+                      status,text([700,812,245,145],"Stop",font,align="right",when="values.controls.stop_cover"),
+                      hit("cover",[65,180,870,590]),hit("stop",[680,795,280,175],when="values.controls.stop_cover")],when="values.domain",equals="cover")
+    other=group(FULL,[text([60,260,880,400],"{values.state} {values.unit}",font+8,bold=True),
+                      group(FULL,switch,when="values.controls.toggle"),hit("power",FULL,when="values.controls.toggle"),
+                      text([60,760,830,190],"Press",font,when="values.controls.press"),hit("press",FULL,when="values.controls.press"),
+                      group(FULL,[text([60,760,830,190],"Activate",font),hit("activate",FULL)],when="values.domain",equals="scene")],
+                unless="values.domain",oneOf=["light","cover"])
+    return {"elements":[title,light,cover,other]}
+
+widget=dict(id="entity",name="Home Assistent Sync",kind="homeassistant",background="#182730",
+            textColor="#f1f6f8",accent="#7ad8cf",sizes=["large","small"],
+            studio=dict(api=2,layout={size:layout(size=="small") for size in ("large","small")}))
+if __name__=="__main__":
+    path=Path(__file__).with_name("widget.json")
+    path.write_text(json.dumps(dict(widgetApi=1,runtime="studio-native-v1",widgets=[widget]),indent=1)+"\n",encoding="utf8")

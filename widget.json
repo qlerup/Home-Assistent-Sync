@@ -1,18 +1,2041 @@
 {
-  "widgetApi": 1,
-  "runtime": "studio-native-v1",
-  "widgets": [
-    {
-      "id": "entity",
-      "name": "Home Assistent Sync",
-      "kind": "homeassistant",
-      "background": "#182730",
-      "textColor": "#f1f6f8",
-      "accent": "#7ad8cf",
-      "sizes": [
-        "large",
-        "small"
+ "widgetApi": 1,
+ "runtime": "studio-native-v1",
+ "widgets": [
+  {
+   "id": "entity",
+   "name": "Home Assistent Sync",
+   "kind": "homeassistant",
+   "background": "#182730",
+   "textColor": "#f1f6f8",
+   "accent": "#7ad8cf",
+   "sizes": [
+    "large",
+    "small"
+   ],
+   "studio": {
+    "api": 2,
+    "layout": {
+     "large": {
+      "elements": [
+       {
+        "op": "text",
+        "box": [
+         60,
+         35,
+         880,
+         115
+        ],
+        "text": "{values.title}",
+        "size": 18,
+        "bold": true,
+        "unless": "settings.hideDisplayName"
+       },
+       {
+        "op": "group",
+        "box": [
+         0,
+         0,
+         1000,
+         1000
+        ],
+        "children": [
+         {
+          "op": "group",
+          "box": [
+           0,
+           0,
+           1000,
+           1000
+          ],
+          "children": [
+           {
+            "op": "group",
+            "box": [
+             301,
+             200,
+             398,
+             447
+            ],
+            "children": [
+             {
+              "op": "rect",
+              "box": [
+               0,
+               0,
+               1000,
+               1000
+              ],
+              "color": "#30404a",
+              "radius": 64
+             },
+             {
+              "op": "rect",
+              "box": [
+               0,
+               0,
+               1000,
+               1000
+              ],
+              "color": "#564a35",
+              "radius": 64,
+              "when": "values.on"
+             },
+             {
+              "op": "rect",
+              "box": [
+               258,
+               146,
+               484,
+               494
+              ],
+              "color": "#b7c7cf",
+              "radius": 38
+             },
+             {
+              "op": "rect",
+              "box": [
+               258,
+               146,
+               484,
+               494
+              ],
+              "color": "#ffd992",
+              "radius": 38,
+              "when": "values.on"
+             },
+             {
+              "op": "group",
+              "box": [
+               0,
+               0,
+               1000,
+               1000
+              ],
+              "children": [
+               {
+                "op": "rect",
+                "box": [
+                 258,
+                 146,
+                 484,
+                 494
+                ],
+                "color": "@values.rgb",
+                "radius": 38,
+                "when": "values.rgb"
+               }
+              ],
+              "when": "values.on"
+             },
+             {
+              "op": "rect",
+              "box": [
+               285,
+               171,
+               430,
+               438
+              ],
+              "color": "#30404a",
+              "radius": 34,
+              "unless": "values.on"
+             },
+             {
+              "op": "rect",
+              "box": [
+               398,
+               578,
+               204,
+               115
+              ],
+              "color": "#b7c7cf",
+              "radius": 4
+             },
+             {
+              "op": "rect",
+              "box": [
+               398,
+               578,
+               204,
+               115
+              ],
+              "color": "#ffd992",
+              "radius": 4,
+              "when": "values.on"
+             },
+             {
+              "op": "rect",
+              "box": [
+               405,
+               729,
+               190,
+               44
+              ],
+              "color": "$textColor",
+              "radius": 3
+             },
+             {
+              "op": "rect",
+              "box": [
+               438,
+               801,
+               124,
+               42
+              ],
+              "color": "$textColor",
+              "radius": 3
+             }
+            ]
+           },
+           {
+            "op": "text",
+            "box": [
+             60,
+             808,
+             600,
+             162
+            ],
+            "text": "{values.state}",
+            "size": 23,
+            "bold": true
+           },
+           {
+            "op": "rect",
+            "box": [
+             718,
+             835,
+             220,
+             109
+            ],
+            "color": "#344652",
+            "radius": 20
+           },
+           {
+            "op": "rect",
+            "box": [
+             718,
+             835,
+             220,
+             109
+            ],
+            "color": "$accent",
+            "radius": 20,
+            "when": "values.on"
+           },
+           {
+            "op": "rect",
+            "box": [
+             735,
+             849,
+             77,
+             81
+            ],
+            "color": "$textColor",
+            "radius": 12,
+            "unless": "values.on"
+           },
+           {
+            "op": "rect",
+            "box": [
+             842,
+             849,
+             77,
+             81
+            ],
+            "color": "#172a32",
+            "radius": 12,
+            "when": "values.on"
+           },
+           {
+            "op": "control",
+            "box": [
+             0,
+             0,
+             1000,
+             1000
+            ],
+            "action": "power",
+            "when": "values.controls.toggle"
+           }
+          ],
+          "unless": "values.adjustable"
+         },
+         {
+          "op": "group",
+          "box": [
+           0,
+           0,
+           1000,
+           1000
+          ],
+          "children": [
+           {
+            "op": "group",
+            "box": [
+             58,
+             165,
+             200,
+             218
+            ],
+            "children": [
+             {
+              "op": "rect",
+              "box": [
+               0,
+               0,
+               1000,
+               1000
+              ],
+              "color": "#30404a",
+              "radius": 64
+             },
+             {
+              "op": "rect",
+              "box": [
+               0,
+               0,
+               1000,
+               1000
+              ],
+              "color": "#564a35",
+              "radius": 64,
+              "when": "values.on"
+             },
+             {
+              "op": "rect",
+              "box": [
+               258,
+               146,
+               484,
+               494
+              ],
+              "color": "#b7c7cf",
+              "radius": 38
+             },
+             {
+              "op": "rect",
+              "box": [
+               258,
+               146,
+               484,
+               494
+              ],
+              "color": "#ffd992",
+              "radius": 38,
+              "when": "values.on"
+             },
+             {
+              "op": "group",
+              "box": [
+               0,
+               0,
+               1000,
+               1000
+              ],
+              "children": [
+               {
+                "op": "rect",
+                "box": [
+                 258,
+                 146,
+                 484,
+                 494
+                ],
+                "color": "@values.rgb",
+                "radius": 38,
+                "when": "values.rgb"
+               }
+              ],
+              "when": "values.on"
+             },
+             {
+              "op": "rect",
+              "box": [
+               285,
+               171,
+               430,
+               438
+              ],
+              "color": "#30404a",
+              "radius": 34,
+              "unless": "values.on"
+             },
+             {
+              "op": "rect",
+              "box": [
+               398,
+               578,
+               204,
+               115
+              ],
+              "color": "#b7c7cf",
+              "radius": 4
+             },
+             {
+              "op": "rect",
+              "box": [
+               398,
+               578,
+               204,
+               115
+              ],
+              "color": "#ffd992",
+              "radius": 4,
+              "when": "values.on"
+             },
+             {
+              "op": "rect",
+              "box": [
+               405,
+               729,
+               190,
+               44
+              ],
+              "color": "$textColor",
+              "radius": 3
+             },
+             {
+              "op": "rect",
+              "box": [
+               438,
+               801,
+               124,
+               42
+              ],
+              "color": "$textColor",
+              "radius": 3
+             }
+            ]
+           },
+           {
+            "op": "text",
+            "box": [
+             306,
+             202,
+             332,
+             128
+            ],
+            "text": "{values.state}",
+            "size": 23,
+            "bold": true
+           },
+           {
+            "op": "group",
+            "box": [
+             40,
+             160,
+             920,
+             210
+            ],
+            "children": [
+             {
+              "op": "rect",
+              "box": [
+               718,
+               835,
+               220,
+               109
+              ],
+              "color": "#344652",
+              "radius": 20
+             },
+             {
+              "op": "rect",
+              "box": [
+               718,
+               835,
+               220,
+               109
+              ],
+              "color": "$accent",
+              "radius": 20,
+              "when": "values.on"
+             },
+             {
+              "op": "rect",
+              "box": [
+               735,
+               849,
+               77,
+               81
+              ],
+              "color": "$textColor",
+              "radius": 12,
+              "unless": "values.on"
+             },
+             {
+              "op": "rect",
+              "box": [
+               842,
+               849,
+               77,
+               81
+              ],
+              "color": "#172a32",
+              "radius": 12,
+              "when": "values.on"
+             }
+            ]
+           },
+           {
+            "op": "control",
+            "box": [
+             0,
+             145,
+             1000,
+             240
+            ],
+            "action": "power",
+            "when": "values.controls.toggle"
+           },
+           {
+            "op": "group",
+            "box": [
+             55,
+             398,
+             890,
+             175
+            ],
+            "children": [
+             {
+              "op": "text",
+              "box": [
+               0,
+               0,
+               1000,
+               470
+              ],
+              "text": "Brightness   {values.brightness}%",
+              "size": 23
+             },
+             {
+              "op": "bar",
+              "box": [
+               0,
+               590,
+               1000,
+               320
+              ],
+              "source": "values.brightness",
+              "color": "$accent",
+              "track": "#344652",
+              "radius": 8
+             },
+             {
+              "op": "control",
+              "box": [
+               0,
+               0,
+               1000,
+               1000
+              ],
+              "action": "brightness"
+             }
+            ],
+            "when": "values.controls.set_brightness"
+           },
+           {
+            "op": "group",
+            "box": [
+             55,
+             600,
+             890,
+             160
+            ],
+            "children": [
+             {
+              "op": "text",
+              "box": [
+               0,
+               0,
+               1000,
+               500
+              ],
+              "text": "Colour",
+              "size": 23
+             },
+             {
+              "op": "rect",
+              "box": [
+               0,
+               580,
+               100,
+               350
+              ],
+              "color": "#ff5555",
+              "radius": 0
+             },
+             {
+              "op": "rect",
+              "box": [
+               100,
+               580,
+               100,
+               350
+              ],
+              "color": "#ffad52",
+              "radius": 0
+             },
+             {
+              "op": "rect",
+              "box": [
+               200,
+               580,
+               100,
+               350
+              ],
+              "color": "#e3d955",
+              "radius": 0
+             },
+             {
+              "op": "rect",
+              "box": [
+               300,
+               580,
+               100,
+               350
+              ],
+              "color": "#98e563",
+              "radius": 0
+             },
+             {
+              "op": "rect",
+              "box": [
+               400,
+               580,
+               100,
+               350
+              ],
+              "color": "#57e1bc",
+              "radius": 0
+             },
+             {
+              "op": "rect",
+              "box": [
+               500,
+               580,
+               100,
+               350
+              ],
+              "color": "#52cbea",
+              "radius": 0
+             },
+             {
+              "op": "rect",
+              "box": [
+               600,
+               580,
+               100,
+               350
+              ],
+              "color": "#6288ef",
+              "radius": 0
+             },
+             {
+              "op": "rect",
+              "box": [
+               700,
+               580,
+               100,
+               350
+              ],
+              "color": "#9968ef",
+              "radius": 0
+             },
+             {
+              "op": "rect",
+              "box": [
+               800,
+               580,
+               100,
+               350
+              ],
+              "color": "#cf6bea",
+              "radius": 0
+             },
+             {
+              "op": "rect",
+              "box": [
+               900,
+               580,
+               100,
+               350
+              ],
+              "color": "#f06ba2",
+              "radius": 0
+             },
+             {
+              "op": "control",
+              "box": [
+               0,
+               0,
+               1000,
+               1000
+              ],
+              "action": "hue"
+             }
+            ],
+            "when": "values.controls.set_color"
+           },
+           {
+            "op": "group",
+            "box": [
+             55,
+             800,
+             890,
+             158
+            ],
+            "children": [
+             {
+              "op": "rect",
+              "box": [
+               0,
+               0,
+               1000,
+               1000
+              ],
+              "color": "#344652",
+              "radius": 7
+             },
+             {
+              "op": "text",
+              "box": [
+               30,
+               0,
+               940,
+               1000
+              ],
+              "text": "Warm   {values.kelvin} K   Cool",
+              "size": 23,
+              "align": "center"
+             },
+             {
+              "op": "control",
+              "box": [
+               0,
+               0,
+               1000,
+               1000
+              ],
+              "action": "temperature"
+             }
+            ],
+            "when": "values.controls.set_temperature"
+           }
+          ],
+          "when": "values.adjustable"
+         }
+        ],
+        "when": "values.domain",
+        "equals": "light"
+       },
+       {
+        "op": "group",
+        "box": [
+         0,
+         0,
+         1000,
+         1000
+        ],
+        "children": [
+         {
+          "op": "bar",
+          "box": [
+           65,
+           180,
+           870,
+           590
+          ],
+          "source": "values.closedPercent",
+          "vertical": true,
+          "track": "#263944",
+          "color": "$accent",
+          "radius": 8
+         },
+         {
+          "op": "rect",
+          "box": [
+           70,
+           245,
+           860,
+           8
+          ],
+          "color": "#344652",
+          "radius": 0
+         },
+         {
+          "op": "rect",
+          "box": [
+           70,
+           325,
+           860,
+           8
+          ],
+          "color": "#344652",
+          "radius": 0
+         },
+         {
+          "op": "rect",
+          "box": [
+           70,
+           405,
+           860,
+           8
+          ],
+          "color": "#344652",
+          "radius": 0
+         },
+         {
+          "op": "rect",
+          "box": [
+           70,
+           485,
+           860,
+           8
+          ],
+          "color": "#344652",
+          "radius": 0
+         },
+         {
+          "op": "rect",
+          "box": [
+           70,
+           565,
+           860,
+           8
+          ],
+          "color": "#344652",
+          "radius": 0
+         },
+         {
+          "op": "rect",
+          "box": [
+           70,
+           645,
+           860,
+           8
+          ],
+          "color": "#344652",
+          "radius": 0
+         },
+         {
+          "op": "text",
+          "box": [
+           60,
+           808,
+           600,
+           162
+          ],
+          "text": "{values.state}",
+          "size": 23,
+          "bold": true
+         },
+         {
+          "op": "text",
+          "box": [
+           700,
+           812,
+           245,
+           145
+          ],
+          "text": "Stop",
+          "size": 23,
+          "align": "right",
+          "when": "values.controls.stop_cover"
+         },
+         {
+          "op": "control",
+          "box": [
+           65,
+           180,
+           870,
+           590
+          ],
+          "action": "cover"
+         },
+         {
+          "op": "control",
+          "box": [
+           680,
+           795,
+           280,
+           175
+          ],
+          "action": "stop",
+          "when": "values.controls.stop_cover"
+         }
+        ],
+        "when": "values.domain",
+        "equals": "cover"
+       },
+       {
+        "op": "group",
+        "box": [
+         0,
+         0,
+         1000,
+         1000
+        ],
+        "children": [
+         {
+          "op": "text",
+          "box": [
+           60,
+           260,
+           880,
+           400
+          ],
+          "text": "{values.state} {values.unit}",
+          "size": 31,
+          "bold": true
+         },
+         {
+          "op": "group",
+          "box": [
+           0,
+           0,
+           1000,
+           1000
+          ],
+          "children": [
+           {
+            "op": "rect",
+            "box": [
+             718,
+             835,
+             220,
+             109
+            ],
+            "color": "#344652",
+            "radius": 20
+           },
+           {
+            "op": "rect",
+            "box": [
+             718,
+             835,
+             220,
+             109
+            ],
+            "color": "$accent",
+            "radius": 20,
+            "when": "values.on"
+           },
+           {
+            "op": "rect",
+            "box": [
+             735,
+             849,
+             77,
+             81
+            ],
+            "color": "$textColor",
+            "radius": 12,
+            "unless": "values.on"
+           },
+           {
+            "op": "rect",
+            "box": [
+             842,
+             849,
+             77,
+             81
+            ],
+            "color": "#172a32",
+            "radius": 12,
+            "when": "values.on"
+           }
+          ],
+          "when": "values.controls.toggle"
+         },
+         {
+          "op": "control",
+          "box": [
+           0,
+           0,
+           1000,
+           1000
+          ],
+          "action": "power",
+          "when": "values.controls.toggle"
+         },
+         {
+          "op": "text",
+          "box": [
+           60,
+           760,
+           830,
+           190
+          ],
+          "text": "Press",
+          "size": 23,
+          "when": "values.controls.press"
+         },
+         {
+          "op": "control",
+          "box": [
+           0,
+           0,
+           1000,
+           1000
+          ],
+          "action": "press",
+          "when": "values.controls.press"
+         },
+         {
+          "op": "group",
+          "box": [
+           0,
+           0,
+           1000,
+           1000
+          ],
+          "children": [
+           {
+            "op": "text",
+            "box": [
+             60,
+             760,
+             830,
+             190
+            ],
+            "text": "Activate",
+            "size": 23
+           },
+           {
+            "op": "control",
+            "box": [
+             0,
+             0,
+             1000,
+             1000
+            ],
+            "action": "activate"
+           }
+          ],
+          "when": "values.domain",
+          "equals": "scene"
+         }
+        ],
+        "unless": "values.domain",
+        "oneOf": [
+         "light",
+         "cover"
+        ]
+       }
       ]
+     },
+     "small": {
+      "elements": [
+       {
+        "op": "text",
+        "box": [
+         60,
+         35,
+         880,
+         115
+        ],
+        "text": "{values.title}",
+        "size": 13,
+        "bold": true,
+        "unless": "settings.hideDisplayName"
+       },
+       {
+        "op": "group",
+        "box": [
+         0,
+         0,
+         1000,
+         1000
+        ],
+        "children": [
+         {
+          "op": "group",
+          "box": [
+           0,
+           0,
+           1000,
+           1000
+          ],
+          "children": [
+           {
+            "op": "group",
+            "box": [
+             301,
+             200,
+             398,
+             447
+            ],
+            "children": [
+             {
+              "op": "rect",
+              "box": [
+               0,
+               0,
+               1000,
+               1000
+              ],
+              "color": "#30404a",
+              "radius": 64
+             },
+             {
+              "op": "rect",
+              "box": [
+               0,
+               0,
+               1000,
+               1000
+              ],
+              "color": "#564a35",
+              "radius": 64,
+              "when": "values.on"
+             },
+             {
+              "op": "rect",
+              "box": [
+               258,
+               146,
+               484,
+               494
+              ],
+              "color": "#b7c7cf",
+              "radius": 38
+             },
+             {
+              "op": "rect",
+              "box": [
+               258,
+               146,
+               484,
+               494
+              ],
+              "color": "#ffd992",
+              "radius": 38,
+              "when": "values.on"
+             },
+             {
+              "op": "group",
+              "box": [
+               0,
+               0,
+               1000,
+               1000
+              ],
+              "children": [
+               {
+                "op": "rect",
+                "box": [
+                 258,
+                 146,
+                 484,
+                 494
+                ],
+                "color": "@values.rgb",
+                "radius": 38,
+                "when": "values.rgb"
+               }
+              ],
+              "when": "values.on"
+             },
+             {
+              "op": "rect",
+              "box": [
+               285,
+               171,
+               430,
+               438
+              ],
+              "color": "#30404a",
+              "radius": 34,
+              "unless": "values.on"
+             },
+             {
+              "op": "rect",
+              "box": [
+               398,
+               578,
+               204,
+               115
+              ],
+              "color": "#b7c7cf",
+              "radius": 4
+             },
+             {
+              "op": "rect",
+              "box": [
+               398,
+               578,
+               204,
+               115
+              ],
+              "color": "#ffd992",
+              "radius": 4,
+              "when": "values.on"
+             },
+             {
+              "op": "rect",
+              "box": [
+               405,
+               729,
+               190,
+               44
+              ],
+              "color": "$textColor",
+              "radius": 3
+             },
+             {
+              "op": "rect",
+              "box": [
+               438,
+               801,
+               124,
+               42
+              ],
+              "color": "$textColor",
+              "radius": 3
+             }
+            ]
+           },
+           {
+            "op": "text",
+            "box": [
+             60,
+             808,
+             600,
+             162
+            ],
+            "text": "{values.state}",
+            "size": 14,
+            "bold": true
+           },
+           {
+            "op": "rect",
+            "box": [
+             718,
+             835,
+             220,
+             109
+            ],
+            "color": "#344652",
+            "radius": 20
+           },
+           {
+            "op": "rect",
+            "box": [
+             718,
+             835,
+             220,
+             109
+            ],
+            "color": "$accent",
+            "radius": 20,
+            "when": "values.on"
+           },
+           {
+            "op": "rect",
+            "box": [
+             735,
+             849,
+             77,
+             81
+            ],
+            "color": "$textColor",
+            "radius": 12,
+            "unless": "values.on"
+           },
+           {
+            "op": "rect",
+            "box": [
+             842,
+             849,
+             77,
+             81
+            ],
+            "color": "#172a32",
+            "radius": 12,
+            "when": "values.on"
+           },
+           {
+            "op": "control",
+            "box": [
+             0,
+             0,
+             1000,
+             1000
+            ],
+            "action": "power",
+            "when": "values.controls.toggle"
+           }
+          ],
+          "unless": "values.adjustable"
+         },
+         {
+          "op": "group",
+          "box": [
+           0,
+           0,
+           1000,
+           1000
+          ],
+          "children": [
+           {
+            "op": "group",
+            "box": [
+             58,
+             165,
+             200,
+             218
+            ],
+            "children": [
+             {
+              "op": "rect",
+              "box": [
+               0,
+               0,
+               1000,
+               1000
+              ],
+              "color": "#30404a",
+              "radius": 64
+             },
+             {
+              "op": "rect",
+              "box": [
+               0,
+               0,
+               1000,
+               1000
+              ],
+              "color": "#564a35",
+              "radius": 64,
+              "when": "values.on"
+             },
+             {
+              "op": "rect",
+              "box": [
+               258,
+               146,
+               484,
+               494
+              ],
+              "color": "#b7c7cf",
+              "radius": 38
+             },
+             {
+              "op": "rect",
+              "box": [
+               258,
+               146,
+               484,
+               494
+              ],
+              "color": "#ffd992",
+              "radius": 38,
+              "when": "values.on"
+             },
+             {
+              "op": "group",
+              "box": [
+               0,
+               0,
+               1000,
+               1000
+              ],
+              "children": [
+               {
+                "op": "rect",
+                "box": [
+                 258,
+                 146,
+                 484,
+                 494
+                ],
+                "color": "@values.rgb",
+                "radius": 38,
+                "when": "values.rgb"
+               }
+              ],
+              "when": "values.on"
+             },
+             {
+              "op": "rect",
+              "box": [
+               285,
+               171,
+               430,
+               438
+              ],
+              "color": "#30404a",
+              "radius": 34,
+              "unless": "values.on"
+             },
+             {
+              "op": "rect",
+              "box": [
+               398,
+               578,
+               204,
+               115
+              ],
+              "color": "#b7c7cf",
+              "radius": 4
+             },
+             {
+              "op": "rect",
+              "box": [
+               398,
+               578,
+               204,
+               115
+              ],
+              "color": "#ffd992",
+              "radius": 4,
+              "when": "values.on"
+             },
+             {
+              "op": "rect",
+              "box": [
+               405,
+               729,
+               190,
+               44
+              ],
+              "color": "$textColor",
+              "radius": 3
+             },
+             {
+              "op": "rect",
+              "box": [
+               438,
+               801,
+               124,
+               42
+              ],
+              "color": "$textColor",
+              "radius": 3
+             }
+            ]
+           },
+           {
+            "op": "text",
+            "box": [
+             306,
+             202,
+             332,
+             128
+            ],
+            "text": "{values.state}",
+            "size": 14,
+            "bold": true
+           },
+           {
+            "op": "group",
+            "box": [
+             40,
+             160,
+             920,
+             210
+            ],
+            "children": [
+             {
+              "op": "rect",
+              "box": [
+               718,
+               835,
+               220,
+               109
+              ],
+              "color": "#344652",
+              "radius": 20
+             },
+             {
+              "op": "rect",
+              "box": [
+               718,
+               835,
+               220,
+               109
+              ],
+              "color": "$accent",
+              "radius": 20,
+              "when": "values.on"
+             },
+             {
+              "op": "rect",
+              "box": [
+               735,
+               849,
+               77,
+               81
+              ],
+              "color": "$textColor",
+              "radius": 12,
+              "unless": "values.on"
+             },
+             {
+              "op": "rect",
+              "box": [
+               842,
+               849,
+               77,
+               81
+              ],
+              "color": "#172a32",
+              "radius": 12,
+              "when": "values.on"
+             }
+            ]
+           },
+           {
+            "op": "control",
+            "box": [
+             0,
+             145,
+             1000,
+             240
+            ],
+            "action": "power",
+            "when": "values.controls.toggle"
+           },
+           {
+            "op": "group",
+            "box": [
+             55,
+             398,
+             890,
+             175
+            ],
+            "children": [
+             {
+              "op": "text",
+              "box": [
+               0,
+               0,
+               1000,
+               470
+              ],
+              "text": "Brightness   {values.brightness}%",
+              "size": 14
+             },
+             {
+              "op": "bar",
+              "box": [
+               0,
+               590,
+               1000,
+               320
+              ],
+              "source": "values.brightness",
+              "color": "$accent",
+              "track": "#344652",
+              "radius": 8
+             },
+             {
+              "op": "control",
+              "box": [
+               0,
+               0,
+               1000,
+               1000
+              ],
+              "action": "brightness"
+             }
+            ],
+            "when": "values.controls.set_brightness"
+           },
+           {
+            "op": "group",
+            "box": [
+             55,
+             600,
+             890,
+             160
+            ],
+            "children": [
+             {
+              "op": "text",
+              "box": [
+               0,
+               0,
+               1000,
+               500
+              ],
+              "text": "Colour",
+              "size": 14
+             },
+             {
+              "op": "rect",
+              "box": [
+               0,
+               580,
+               100,
+               350
+              ],
+              "color": "#ff5555",
+              "radius": 0
+             },
+             {
+              "op": "rect",
+              "box": [
+               100,
+               580,
+               100,
+               350
+              ],
+              "color": "#ffad52",
+              "radius": 0
+             },
+             {
+              "op": "rect",
+              "box": [
+               200,
+               580,
+               100,
+               350
+              ],
+              "color": "#e3d955",
+              "radius": 0
+             },
+             {
+              "op": "rect",
+              "box": [
+               300,
+               580,
+               100,
+               350
+              ],
+              "color": "#98e563",
+              "radius": 0
+             },
+             {
+              "op": "rect",
+              "box": [
+               400,
+               580,
+               100,
+               350
+              ],
+              "color": "#57e1bc",
+              "radius": 0
+             },
+             {
+              "op": "rect",
+              "box": [
+               500,
+               580,
+               100,
+               350
+              ],
+              "color": "#52cbea",
+              "radius": 0
+             },
+             {
+              "op": "rect",
+              "box": [
+               600,
+               580,
+               100,
+               350
+              ],
+              "color": "#6288ef",
+              "radius": 0
+             },
+             {
+              "op": "rect",
+              "box": [
+               700,
+               580,
+               100,
+               350
+              ],
+              "color": "#9968ef",
+              "radius": 0
+             },
+             {
+              "op": "rect",
+              "box": [
+               800,
+               580,
+               100,
+               350
+              ],
+              "color": "#cf6bea",
+              "radius": 0
+             },
+             {
+              "op": "rect",
+              "box": [
+               900,
+               580,
+               100,
+               350
+              ],
+              "color": "#f06ba2",
+              "radius": 0
+             },
+             {
+              "op": "control",
+              "box": [
+               0,
+               0,
+               1000,
+               1000
+              ],
+              "action": "hue"
+             }
+            ],
+            "when": "values.controls.set_color"
+           },
+           {
+            "op": "group",
+            "box": [
+             55,
+             800,
+             890,
+             158
+            ],
+            "children": [
+             {
+              "op": "rect",
+              "box": [
+               0,
+               0,
+               1000,
+               1000
+              ],
+              "color": "#344652",
+              "radius": 7
+             },
+             {
+              "op": "text",
+              "box": [
+               30,
+               0,
+               940,
+               1000
+              ],
+              "text": "Warm   {values.kelvin} K   Cool",
+              "size": 14,
+              "align": "center"
+             },
+             {
+              "op": "control",
+              "box": [
+               0,
+               0,
+               1000,
+               1000
+              ],
+              "action": "temperature"
+             }
+            ],
+            "when": "values.controls.set_temperature"
+           }
+          ],
+          "when": "values.adjustable"
+         }
+        ],
+        "when": "values.domain",
+        "equals": "light"
+       },
+       {
+        "op": "group",
+        "box": [
+         0,
+         0,
+         1000,
+         1000
+        ],
+        "children": [
+         {
+          "op": "bar",
+          "box": [
+           65,
+           180,
+           870,
+           590
+          ],
+          "source": "values.closedPercent",
+          "vertical": true,
+          "track": "#263944",
+          "color": "$accent",
+          "radius": 8
+         },
+         {
+          "op": "rect",
+          "box": [
+           70,
+           245,
+           860,
+           8
+          ],
+          "color": "#344652",
+          "radius": 0
+         },
+         {
+          "op": "rect",
+          "box": [
+           70,
+           325,
+           860,
+           8
+          ],
+          "color": "#344652",
+          "radius": 0
+         },
+         {
+          "op": "rect",
+          "box": [
+           70,
+           405,
+           860,
+           8
+          ],
+          "color": "#344652",
+          "radius": 0
+         },
+         {
+          "op": "rect",
+          "box": [
+           70,
+           485,
+           860,
+           8
+          ],
+          "color": "#344652",
+          "radius": 0
+         },
+         {
+          "op": "rect",
+          "box": [
+           70,
+           565,
+           860,
+           8
+          ],
+          "color": "#344652",
+          "radius": 0
+         },
+         {
+          "op": "rect",
+          "box": [
+           70,
+           645,
+           860,
+           8
+          ],
+          "color": "#344652",
+          "radius": 0
+         },
+         {
+          "op": "text",
+          "box": [
+           60,
+           808,
+           600,
+           162
+          ],
+          "text": "{values.state}",
+          "size": 14,
+          "bold": true
+         },
+         {
+          "op": "text",
+          "box": [
+           700,
+           812,
+           245,
+           145
+          ],
+          "text": "Stop",
+          "size": 14,
+          "align": "right",
+          "when": "values.controls.stop_cover"
+         },
+         {
+          "op": "control",
+          "box": [
+           65,
+           180,
+           870,
+           590
+          ],
+          "action": "cover"
+         },
+         {
+          "op": "control",
+          "box": [
+           680,
+           795,
+           280,
+           175
+          ],
+          "action": "stop",
+          "when": "values.controls.stop_cover"
+         }
+        ],
+        "when": "values.domain",
+        "equals": "cover"
+       },
+       {
+        "op": "group",
+        "box": [
+         0,
+         0,
+         1000,
+         1000
+        ],
+        "children": [
+         {
+          "op": "text",
+          "box": [
+           60,
+           260,
+           880,
+           400
+          ],
+          "text": "{values.state} {values.unit}",
+          "size": 22,
+          "bold": true
+         },
+         {
+          "op": "group",
+          "box": [
+           0,
+           0,
+           1000,
+           1000
+          ],
+          "children": [
+           {
+            "op": "rect",
+            "box": [
+             718,
+             835,
+             220,
+             109
+            ],
+            "color": "#344652",
+            "radius": 20
+           },
+           {
+            "op": "rect",
+            "box": [
+             718,
+             835,
+             220,
+             109
+            ],
+            "color": "$accent",
+            "radius": 20,
+            "when": "values.on"
+           },
+           {
+            "op": "rect",
+            "box": [
+             735,
+             849,
+             77,
+             81
+            ],
+            "color": "$textColor",
+            "radius": 12,
+            "unless": "values.on"
+           },
+           {
+            "op": "rect",
+            "box": [
+             842,
+             849,
+             77,
+             81
+            ],
+            "color": "#172a32",
+            "radius": 12,
+            "when": "values.on"
+           }
+          ],
+          "when": "values.controls.toggle"
+         },
+         {
+          "op": "control",
+          "box": [
+           0,
+           0,
+           1000,
+           1000
+          ],
+          "action": "power",
+          "when": "values.controls.toggle"
+         },
+         {
+          "op": "text",
+          "box": [
+           60,
+           760,
+           830,
+           190
+          ],
+          "text": "Press",
+          "size": 14,
+          "when": "values.controls.press"
+         },
+         {
+          "op": "control",
+          "box": [
+           0,
+           0,
+           1000,
+           1000
+          ],
+          "action": "press",
+          "when": "values.controls.press"
+         },
+         {
+          "op": "group",
+          "box": [
+           0,
+           0,
+           1000,
+           1000
+          ],
+          "children": [
+           {
+            "op": "text",
+            "box": [
+             60,
+             760,
+             830,
+             190
+            ],
+            "text": "Activate",
+            "size": 14
+           },
+           {
+            "op": "control",
+            "box": [
+             0,
+             0,
+             1000,
+             1000
+            ],
+            "action": "activate"
+           }
+          ],
+          "when": "values.domain",
+          "equals": "scene"
+         }
+        ],
+        "unless": "values.domain",
+        "oneOf": [
+         "light",
+         "cover"
+        ]
+       }
+      ]
+     }
     }
-  ]
+   }
+  }
+ ]
 }
