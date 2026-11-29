@@ -52,10 +52,10 @@
            {
             "op": "group",
             "box": [
-             301,
-             200,
-             398,
-             447
+             250,
+             255,
+             500,
+             542
             ],
             "children": [
              {
@@ -188,74 +188,29 @@
             ]
            },
            {
+            "op": "control",
+            "box": [
+             250,
+             255,
+             500,
+             542
+            ],
+            "action": "power",
+            "when": "values.controls.toggle",
+            "unless": "values.offline"
+           },
+           {
             "op": "text",
             "box": [
              60,
-             808,
-             600,
-             162
+             820,
+             880,
+             130
             ],
-            "text": "{values.state}",
+            "text": "Unavailable",
             "size": 23,
-            "bold": true
-           },
-           {
-            "op": "rect",
-            "box": [
-             718,
-             835,
-             220,
-             109
-            ],
-            "color": "#344652",
-            "radius": 20
-           },
-           {
-            "op": "rect",
-            "box": [
-             718,
-             835,
-             220,
-             109
-            ],
-            "color": "$accent",
-            "radius": 20,
-            "when": "values.on"
-           },
-           {
-            "op": "rect",
-            "box": [
-             735,
-             849,
-             77,
-             81
-            ],
-            "color": "$textColor",
-            "radius": 12,
-            "unless": "values.on"
-           },
-           {
-            "op": "rect",
-            "box": [
-             842,
-             849,
-             77,
-             81
-            ],
-            "color": "#172a32",
-            "radius": 12,
-            "when": "values.on"
-           },
-           {
-            "op": "control",
-            "box": [
-             0,
-             0,
-             1000,
-             1000
-            ],
-            "action": "power",
-            "when": "values.controls.toggle"
+            "align": "center",
+            "when": "values.offline"
            }
           ],
           "unless": "values.adjustable"
@@ -272,10 +227,10 @@
            {
             "op": "group",
             "box": [
-             58,
-             165,
-             200,
-             218
+             395,
+             152,
+             210,
+             230
             ],
             "children": [
              {
@@ -408,85 +363,16 @@
             ]
            },
            {
-            "op": "text",
-            "box": [
-             306,
-             202,
-             332,
-             128
-            ],
-            "text": "{values.state}",
-            "size": 23,
-            "bold": true
-           },
-           {
-            "op": "group",
-            "box": [
-             40,
-             160,
-             920,
-             210
-            ],
-            "children": [
-             {
-              "op": "rect",
-              "box": [
-               718,
-               835,
-               220,
-               109
-              ],
-              "color": "#344652",
-              "radius": 20
-             },
-             {
-              "op": "rect",
-              "box": [
-               718,
-               835,
-               220,
-               109
-              ],
-              "color": "$accent",
-              "radius": 20,
-              "when": "values.on"
-             },
-             {
-              "op": "rect",
-              "box": [
-               735,
-               849,
-               77,
-               81
-              ],
-              "color": "$textColor",
-              "radius": 12,
-              "unless": "values.on"
-             },
-             {
-              "op": "rect",
-              "box": [
-               842,
-               849,
-               77,
-               81
-              ],
-              "color": "#172a32",
-              "radius": 12,
-              "when": "values.on"
-             }
-            ]
-           },
-           {
             "op": "control",
             "box": [
-             0,
-             145,
-             1000,
-             240
+             395,
+             152,
+             210,
+             230
             ],
             "action": "power",
-            "when": "values.controls.toggle"
+            "when": "values.controls.toggle",
+            "unless": "values.offline"
            },
            {
             "op": "group",
@@ -1061,10 +947,10 @@
            {
             "op": "group",
             "box": [
-             301,
-             200,
-             398,
-             447
+             250,
+             255,
+             500,
+             542
             ],
             "children": [
              {
@@ -1197,74 +1083,29 @@
             ]
            },
            {
+            "op": "control",
+            "box": [
+             250,
+             255,
+             500,
+             542
+            ],
+            "action": "power",
+            "when": "values.controls.toggle",
+            "unless": "values.offline"
+           },
+           {
             "op": "text",
             "box": [
              60,
-             808,
-             600,
-             162
+             820,
+             880,
+             130
             ],
-            "text": "{values.state}",
+            "text": "Unavailable",
             "size": 14,
-            "bold": true
-           },
-           {
-            "op": "rect",
-            "box": [
-             718,
-             835,
-             220,
-             109
-            ],
-            "color": "#344652",
-            "radius": 20
-           },
-           {
-            "op": "rect",
-            "box": [
-             718,
-             835,
-             220,
-             109
-            ],
-            "color": "$accent",
-            "radius": 20,
-            "when": "values.on"
-           },
-           {
-            "op": "rect",
-            "box": [
-             735,
-             849,
-             77,
-             81
-            ],
-            "color": "$textColor",
-            "radius": 12,
-            "unless": "values.on"
-           },
-           {
-            "op": "rect",
-            "box": [
-             842,
-             849,
-             77,
-             81
-            ],
-            "color": "#172a32",
-            "radius": 12,
-            "when": "values.on"
-           },
-           {
-            "op": "control",
-            "box": [
-             0,
-             0,
-             1000,
-             1000
-            ],
-            "action": "power",
-            "when": "values.controls.toggle"
+            "align": "center",
+            "when": "values.offline"
            }
           ],
           "unless": "values.adjustable"
@@ -1281,10 +1122,10 @@
            {
             "op": "group",
             "box": [
-             58,
-             165,
-             200,
-             218
+             395,
+             152,
+             210,
+             230
             ],
             "children": [
              {
@@ -1417,85 +1258,16 @@
             ]
            },
            {
-            "op": "text",
-            "box": [
-             306,
-             202,
-             332,
-             128
-            ],
-            "text": "{values.state}",
-            "size": 14,
-            "bold": true
-           },
-           {
-            "op": "group",
-            "box": [
-             40,
-             160,
-             920,
-             210
-            ],
-            "children": [
-             {
-              "op": "rect",
-              "box": [
-               718,
-               835,
-               220,
-               109
-              ],
-              "color": "#344652",
-              "radius": 20
-             },
-             {
-              "op": "rect",
-              "box": [
-               718,
-               835,
-               220,
-               109
-              ],
-              "color": "$accent",
-              "radius": 20,
-              "when": "values.on"
-             },
-             {
-              "op": "rect",
-              "box": [
-               735,
-               849,
-               77,
-               81
-              ],
-              "color": "$textColor",
-              "radius": 12,
-              "unless": "values.on"
-             },
-             {
-              "op": "rect",
-              "box": [
-               842,
-               849,
-               77,
-               81
-              ],
-              "color": "#172a32",
-              "radius": 12,
-              "when": "values.on"
-             }
-            ]
-           },
-           {
             "op": "control",
             "box": [
-             0,
-             145,
-             1000,
-             240
+             395,
+             152,
+             210,
+             230
             ],
             "action": "power",
-            "when": "values.controls.toggle"
+            "when": "values.controls.toggle",
+            "unless": "values.offline"
            },
            {
             "op": "group",

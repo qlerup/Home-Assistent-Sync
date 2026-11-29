@@ -46,9 +46,14 @@ def layout(small):
             rect([718,835,220,109],MINT,20,when="values.on"),
             rect([735,849,77,81],PAPER,12,unless="values.on"),
             rect([842,849,77,81],"#172a32",12,when="values.on")]
-    basic=group(FULL,[bulb([301,200,398,447]),status,*switch,hit("power",FULL,when="values.controls.toggle")],unless="values.adjustable")
-    advanced=[bulb([58,165,200,218]),text([306,202,332,128],"{values.state}",font,bold=True),
-              group([40,160,920,210],switch),hit("power",[0,145,1000,240],when="values.controls.toggle")]
+    lamp_box = [250, 255, 500, 542]
+    adjustable_box = [395, 152, 210, 230]
+    def interactive_bulb(box):
+        return [bulb(box), hit("power", box, when="values.controls.toggle", unless="values.offline")]
+    basic=group(FULL,[*interactive_bulb(lamp_box),
+                      text([60,820,880,130],"Unavailable",font,align="center",when="values.offline")],
+                unless="values.adjustable")
+    advanced=interactive_bulb(adjustable_box)
     rails=[
         group([55,398,890,175],[text([0,0,1000,470],"Brightness   {values.brightness}%",font),
             node("bar",[0,590,1000,320],source="values.brightness",color=MINT,track=TRACK,radius=8),hit("brightness",FULL)],when="values.controls.set_brightness"),

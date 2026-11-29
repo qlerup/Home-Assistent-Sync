@@ -10,7 +10,7 @@ Keep Studio connected for live updates and commands. Each Studio installation co
 
 ## Controls
 
-Tap the state of a light or switch to toggle it. Press a momentary button to activate it once. Tap or drag the brightness, hue or white temperature strip on a light that supports it. Drag a cover up or down for position, or to open/close on directional covers. Tap Stop on covers that support stopping. Sensors show the reading and unit. Offline entities cannot be controlled.
+Tap the bulb to turn a light on or off. The bulb fills with light when Home Assistant reports it is on and shows an outline when it is off. Tap the switch control to toggle a switch. Press a momentary button to activate it once. Tap or drag the brightness, hue or white temperature strip on a light that supports it. Drag a cover up or down for position, or to open/close on directional covers. Tap Stop on covers that support stopping. Sensors show the reading and unit. Offline entities cannot be controlled.
 
 The declarative package uses Studio's native Home Assistant renderer on CB01 with LineOS 1.0.8 or 1.0.9. The Studio provider has been tested with a virtual lamp in Home Assistant Core 2026.11.1. Physical device support depends on the capabilities reported by the entity.
 
