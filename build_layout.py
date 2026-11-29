@@ -55,18 +55,16 @@ def layout(small):
                 unless="values.adjustable")
     advanced=interactive_bulb(adjustable_box)
     rails=[
-        group([55,398,890,175],[text([0,0,1000,470],"Brightness   {values.brightness}%",font),
+        group([55,390,890,145],[text([0,0,1000,470],"Brightness   {values.brightness}%",font),
             node("bar",[0,590,1000,320],source="values.brightness",color=MINT,track=TRACK,radius=8),hit("brightness",FULL)],when="values.controls.set_brightness"),
-        group([55,600,890,160],[text([0,0,1000,500],"Colour",font),
+        group([55,552,890,140],[text([0,0,1000,500],"Colour",font),
             *[rect([i*100,580,100,350],col) for i,col in enumerate(["#ff5555","#ffad52","#e3d955","#98e563","#57e1bc","#52cbea","#6288ef","#9968ef","#cf6bea","#f06ba2"])],
             hit("hue",FULL)],when="values.controls.set_color"),
-        group([55,800,890,158],[rect(FULL,TRACK,7),text([30,0,940,1000],"Warm   {values.kelvin} K   Cool",font,align="center"),hit("temperature",FULL)],when="values.controls.set_temperature")]
+        group([55,715,890,132],[rect(FULL,TRACK,7),text([30,0,940,1000],"Warm   {values.kelvin} K   Cool",font,align="center"),hit("temperature",FULL)],when="values.controls.set_temperature")]
     light=group(FULL,[basic,group(FULL,advanced+rails,when="values.adjustable")],when="values.domain",equals="light")
     cover=group(FULL,[
         node("bar",[65,180,870,590],source="values.closedPercent",vertical=True,track="#344652",color=MINT,radius=6),
         rect([65,180,870,18],PAPER,2),
-        rect([386,402,228,142],"#263944",5),
-        text([386,402,228,142],"{values.coverPercent}",font,bold=True,align="center",color="#ffffff"),
         text([700,812,245,145],"Stop",font,align="right",when="values.controls.stop_cover"),
         hit("cover",FULL),hit("stop",[680,795,280,175],when="values.controls.stop_cover")
     ],when="values.domain",equals="cover")

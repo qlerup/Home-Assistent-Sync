@@ -381,9 +381,9 @@
             "op": "group",
             "box": [
              55,
-             398,
+             390,
              890,
-             175
+             145
             ],
             "children": [
              {
@@ -427,9 +427,9 @@
             "op": "group",
             "box": [
              55,
-             600,
+             552,
              890,
-             160
+             140
             ],
             "children": [
              {
@@ -570,9 +570,9 @@
             "op": "group",
             "box": [
              55,
-             800,
+             715,
              890,
-             158
+             132
             ],
             "children": [
              {
@@ -651,31 +651,6 @@
           ],
           "color": "$textColor",
           "radius": 2
-         },
-         {
-          "op": "rect",
-          "box": [
-           386,
-           402,
-           228,
-           142
-          ],
-          "color": "#263944",
-          "radius": 5
-         },
-         {
-          "op": "text",
-          "box": [
-           386,
-           402,
-           228,
-           142
-          ],
-          "text": "{values.coverPercent}",
-          "size": 23,
-          "bold": true,
-          "align": "center",
-          "color": "#ffffff"
          },
          {
           "op": "text",
@@ -1237,9 +1212,9 @@
             "op": "group",
             "box": [
              55,
-             398,
+             390,
              890,
-             175
+             145
             ],
             "children": [
              {
@@ -1283,9 +1258,9 @@
             "op": "group",
             "box": [
              55,
-             600,
+             552,
              890,
-             160
+             140
             ],
             "children": [
              {
@@ -1426,9 +1401,9 @@
             "op": "group",
             "box": [
              55,
-             800,
+             715,
              890,
-             158
+             132
             ],
             "children": [
              {
@@ -1507,31 +1482,6 @@
           ],
           "color": "$textColor",
           "radius": 2
-         },
-         {
-          "op": "rect",
-          "box": [
-           386,
-           402,
-           228,
-           142
-          ],
-          "color": "#263944",
-          "radius": 5
-         },
-         {
-          "op": "text",
-          "box": [
-           386,
-           402,
-           228,
-           142
-          ],
-          "text": "{values.coverPercent}",
-          "size": 14,
-          "bold": true,
-          "align": "center",
-          "color": "#ffffff"
          },
          {
           "op": "text",
