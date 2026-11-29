@@ -637,87 +637,45 @@
           ],
           "source": "values.closedPercent",
           "vertical": true,
-          "track": "#263944",
+          "track": "#344652",
           "color": "$accent",
-          "radius": 8
+          "radius": 6
          },
          {
           "op": "rect",
           "box": [
-           70,
-           245,
-           860,
-           8
+           65,
+           180,
+           870,
+           18
           ],
-          "color": "#344652",
-          "radius": 0
+          "color": "$textColor",
+          "radius": 2
          },
          {
           "op": "rect",
           "box": [
-           70,
-           325,
-           860,
-           8
+           386,
+           402,
+           228,
+           142
           ],
-          "color": "#344652",
-          "radius": 0
-         },
-         {
-          "op": "rect",
-          "box": [
-           70,
-           405,
-           860,
-           8
-          ],
-          "color": "#344652",
-          "radius": 0
-         },
-         {
-          "op": "rect",
-          "box": [
-           70,
-           485,
-           860,
-           8
-          ],
-          "color": "#344652",
-          "radius": 0
-         },
-         {
-          "op": "rect",
-          "box": [
-           70,
-           565,
-           860,
-           8
-          ],
-          "color": "#344652",
-          "radius": 0
-         },
-         {
-          "op": "rect",
-          "box": [
-           70,
-           645,
-           860,
-           8
-          ],
-          "color": "#344652",
-          "radius": 0
+          "color": "#263944",
+          "radius": 5
          },
          {
           "op": "text",
           "box": [
-           60,
-           808,
-           600,
-           162
+           386,
+           402,
+           228,
+           142
           ],
-          "text": "{values.state}",
+          "text": "{values.coverPercent}",
           "size": 23,
-          "bold": true
+          "bold": true,
+          "align": "center",
+          "color": "#ffffff"
          },
          {
           "op": "text",
@@ -735,10 +693,10 @@
          {
           "op": "control",
           "box": [
-           65,
-           180,
-           870,
-           590
+           0,
+           0,
+           1000,
+           1000
           ],
           "action": "cover"
          },
@@ -1535,87 +1493,45 @@
           ],
           "source": "values.closedPercent",
           "vertical": true,
-          "track": "#263944",
+          "track": "#344652",
           "color": "$accent",
-          "radius": 8
+          "radius": 6
          },
          {
           "op": "rect",
           "box": [
-           70,
-           245,
-           860,
-           8
+           65,
+           180,
+           870,
+           18
           ],
-          "color": "#344652",
-          "radius": 0
+          "color": "$textColor",
+          "radius": 2
          },
          {
           "op": "rect",
           "box": [
-           70,
-           325,
-           860,
-           8
+           386,
+           402,
+           228,
+           142
           ],
-          "color": "#344652",
-          "radius": 0
-         },
-         {
-          "op": "rect",
-          "box": [
-           70,
-           405,
-           860,
-           8
-          ],
-          "color": "#344652",
-          "radius": 0
-         },
-         {
-          "op": "rect",
-          "box": [
-           70,
-           485,
-           860,
-           8
-          ],
-          "color": "#344652",
-          "radius": 0
-         },
-         {
-          "op": "rect",
-          "box": [
-           70,
-           565,
-           860,
-           8
-          ],
-          "color": "#344652",
-          "radius": 0
-         },
-         {
-          "op": "rect",
-          "box": [
-           70,
-           645,
-           860,
-           8
-          ],
-          "color": "#344652",
-          "radius": 0
+          "color": "#263944",
+          "radius": 5
          },
          {
           "op": "text",
           "box": [
-           60,
-           808,
-           600,
-           162
+           386,
+           402,
+           228,
+           142
           ],
-          "text": "{values.state}",
+          "text": "{values.coverPercent}",
           "size": 14,
-          "bold": true
+          "bold": true,
+          "align": "center",
+          "color": "#ffffff"
          },
          {
           "op": "text",
@@ -1633,10 +1549,10 @@
          {
           "op": "control",
           "box": [
-           65,
-           180,
-           870,
-           590
+           0,
+           0,
+           1000,
+           1000
           ],
           "action": "cover"
          },

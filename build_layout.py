@@ -62,10 +62,14 @@ def layout(small):
             hit("hue",FULL)],when="values.controls.set_color"),
         group([55,800,890,158],[rect(FULL,TRACK,7),text([30,0,940,1000],"Warm   {values.kelvin} K   Cool",font,align="center"),hit("temperature",FULL)],when="values.controls.set_temperature")]
     light=group(FULL,[basic,group(FULL,advanced+rails,when="values.adjustable")],when="values.domain",equals="light")
-    cover=group(FULL,[node("bar",[65,180,870,590],source="values.closedPercent",vertical=True,track="#263944",color=MINT,radius=8),
-                      *[rect([70,245+i*80,860,8],TRACK) for i in range(6)],
-                      status,text([700,812,245,145],"Stop",font,align="right",when="values.controls.stop_cover"),
-                      hit("cover",[65,180,870,590]),hit("stop",[680,795,280,175],when="values.controls.stop_cover")],when="values.domain",equals="cover")
+    cover=group(FULL,[
+        node("bar",[65,180,870,590],source="values.closedPercent",vertical=True,track="#344652",color=MINT,radius=6),
+        rect([65,180,870,18],PAPER,2),
+        rect([386,402,228,142],"#263944",5),
+        text([386,402,228,142],"{values.coverPercent}",font,bold=True,align="center",color="#ffffff"),
+        text([700,812,245,145],"Stop",font,align="right",when="values.controls.stop_cover"),
+        hit("cover",FULL),hit("stop",[680,795,280,175],when="values.controls.stop_cover")
+    ],when="values.domain",equals="cover")
     other=group(FULL,[text([60,260,880,400],"{values.state} {values.unit}",font+8,bold=True),
                       group(FULL,switch,when="values.controls.toggle"),hit("power",FULL,when="values.controls.toggle"),
                       text([60,760,830,190],"Press",font,when="values.controls.press"),hit("press",FULL,when="values.controls.press"),
