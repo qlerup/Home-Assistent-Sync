@@ -75,9 +75,51 @@ def layout(small):
                 unless="values.domain",oneOf=["light","cover"])
     return {"elements":[title,light,cover,other]}
 
+def controller():
+    """Package-side controls and values for the same large and small layouts."""
+    attrs = "@entity.attributes."
+    values = [
+        ["custom", ["first", "@settings.haCustomTitle",
+                    ["not", ["match", "@card.title", "Home Assistant", True, "Home Assistent Sync", True, "", True, False]]]],
+        ["title", ["if", "@values.custom", "@card.title",
+                   ["first", "@entity.name", "@settings.haEntityName", "@settings.entityId", "@card.title"]]],
+        ["domain", ["first", "@entity.domain", "@settings.haDomain"]],
+        ["state", ["first", "@entity.state", "unavailable"]],
+        ["unit", ["if", "@entity.unit_of_measurement", "@entity.unit_of_measurement", ""]],
+        ["on", ["eq", "@values.state", "on"]],
+        ["offline", ["eq", "@values.state", "unavailable"]],
+        ["controls", ["flags", "@entity.actions"]],
+        ["adjustable", ["any", "@values.controls.set_color", "@values.controls.set_temperature",
+                        "@values.controls.set_brightness"]],
+        ["brightness", ["round", ["div", ["mul", ["first", attrs+"brightness", 0], 100], 255]]],
+        ["rgb", ["rgb", attrs+"rgb_color"]],
+        ["kelvin", attrs+"color_temp_kelvin"],
+        ["position", ["if", ["any", "@values.offline", ["eq", "@values.state", "unknown"]], None,
+                      ["clamp", ["round", attrs+"current_position"], 0, 100]]],
+        ["closedPercent", ["first", ["sub", 100, "@values.position"],
+                           ["match", "@values.state", "closed", 100, "open", 0, None]]]
+    ]
+    picker = dict(url="Home Assistant URL", token="Access token", connect="Connect", refresh="Refresh entities",
+                  group="Entity type", item="Entity", empty="Enter your Home Assistant connection.",
+                  unavailable="Selected entity is unavailable.")
+    feedback = dict(pulseMs=260, holdMs=2000, fadeMs=240, on="Turning on", off="Turning off",
+                    opening="Opening", closing="Closing")
+    return dict(api=1, pc=dict(entityPicker=picker, values=values), core=dict(feedback=feedback))
+
+
+def settings():
+    return dict(api=1, fields=[
+        dict(key="hideDisplayName", label="Hide display name", type="boolean", default=False),
+        dict(key="background", label="Background color", type="color", default="#182730"),
+        dict(key="textColor", label="Text color", type="color", default="#f1f6f8"),
+        dict(key="accent", label="Accent color", type="color", default="#7ad8cf")
+    ])
+
+
 widget=dict(id="entity",name="Home Assistent Sync",kind="homeassistant",background="#182730",
             textColor="#f1f6f8",accent="#7ad8cf",sizes=["large","small"],
-            studio=dict(api=2,layout={size:layout(size=="small") for size in ("large","small")}))
+            studio=dict(api=2,program=controller(),settings=settings(),
+                        layout={size:layout(size=="small") for size in ("large","small")}))
 if __name__=="__main__":
     path=Path(__file__).with_name("widget.json")
-    path.write_text(json.dumps(dict(widgetApi=1,runtime="studio-native-v1",widgets=[widget]),indent=1)+"\n",encoding="utf8")
+    path.write_text(json.dumps(dict(widgetApi=1,runtime="studio-native-v1",widgets=[widget]),indent=1)+"\n",encoding="utf8",newline="\n")

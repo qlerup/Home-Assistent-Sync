@@ -15,6 +15,231 @@
    ],
    "studio": {
     "api": 2,
+    "program": {
+     "api": 1,
+     "pc": {
+      "entityPicker": {
+       "url": "Home Assistant URL",
+       "token": "Access token",
+       "connect": "Connect",
+       "refresh": "Refresh entities",
+       "group": "Entity type",
+       "item": "Entity",
+       "empty": "Enter your Home Assistant connection.",
+       "unavailable": "Selected entity is unavailable."
+      },
+      "values": [
+       [
+        "custom",
+        [
+         "first",
+         "@settings.haCustomTitle",
+         [
+          "not",
+          [
+           "match",
+           "@card.title",
+           "Home Assistant",
+           true,
+           "Home Assistent Sync",
+           true,
+           "",
+           true,
+           false
+          ]
+         ]
+        ]
+       ],
+       [
+        "title",
+        [
+         "if",
+         "@values.custom",
+         "@card.title",
+         [
+          "first",
+          "@entity.name",
+          "@settings.haEntityName",
+          "@settings.entityId",
+          "@card.title"
+         ]
+        ]
+       ],
+       [
+        "domain",
+        [
+         "first",
+         "@entity.domain",
+         "@settings.haDomain"
+        ]
+       ],
+       [
+        "state",
+        [
+         "first",
+         "@entity.state",
+         "unavailable"
+        ]
+       ],
+       [
+        "unit",
+        [
+         "if",
+         "@entity.unit_of_measurement",
+         "@entity.unit_of_measurement",
+         ""
+        ]
+       ],
+       [
+        "on",
+        [
+         "eq",
+         "@values.state",
+         "on"
+        ]
+       ],
+       [
+        "offline",
+        [
+         "eq",
+         "@values.state",
+         "unavailable"
+        ]
+       ],
+       [
+        "controls",
+        [
+         "flags",
+         "@entity.actions"
+        ]
+       ],
+       [
+        "adjustable",
+        [
+         "any",
+         "@values.controls.set_color",
+         "@values.controls.set_temperature",
+         "@values.controls.set_brightness"
+        ]
+       ],
+       [
+        "brightness",
+        [
+         "round",
+         [
+          "div",
+          [
+           "mul",
+           [
+            "first",
+            "@entity.attributes.brightness",
+            0
+           ],
+           100
+          ],
+          255
+         ]
+        ]
+       ],
+       [
+        "rgb",
+        [
+         "rgb",
+         "@entity.attributes.rgb_color"
+        ]
+       ],
+       [
+        "kelvin",
+        "@entity.attributes.color_temp_kelvin"
+       ],
+       [
+        "position",
+        [
+         "if",
+         [
+          "any",
+          "@values.offline",
+          [
+           "eq",
+           "@values.state",
+           "unknown"
+          ]
+         ],
+         null,
+         [
+          "clamp",
+          [
+           "round",
+           "@entity.attributes.current_position"
+          ],
+          0,
+          100
+         ]
+        ]
+       ],
+       [
+        "closedPercent",
+        [
+         "first",
+         [
+          "sub",
+          100,
+          "@values.position"
+         ],
+         [
+          "match",
+          "@values.state",
+          "closed",
+          100,
+          "open",
+          0,
+          null
+         ]
+        ]
+       ]
+      ]
+     },
+     "core": {
+      "feedback": {
+       "pulseMs": 260,
+       "holdMs": 2000,
+       "fadeMs": 240,
+       "on": "Turning on",
+       "off": "Turning off",
+       "opening": "Opening",
+       "closing": "Closing"
+      }
+     }
+    },
+    "settings": {
+     "api": 1,
+     "fields": [
+      {
+       "key": "hideDisplayName",
+       "label": "Hide display name",
+       "type": "boolean",
+       "default": false
+      },
+      {
+       "key": "background",
+       "label": "Background color",
+       "type": "color",
+       "default": "#182730"
+      },
+      {
+       "key": "textColor",
+       "label": "Text color",
+       "type": "color",
+       "default": "#f1f6f8"
+      },
+      {
+       "key": "accent",
+       "label": "Accent color",
+       "type": "color",
+       "default": "#7ad8cf"
+      }
+     ]
+    },
     "layout": {
      "large": {
       "elements": [
